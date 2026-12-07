@@ -11,7 +11,6 @@ compat_arguments:
   空降助手策略: 'DIRECT'
   优化CDN: 'bilibili.cdn'
   自定义CDN: 'upos-sz-mirrorcos.bilivideo.com'
-  屏蔽P2P: 'DEST-PORT'
   日志等级: '4'
 compat_arguments_schema:
   动态最常访问:
