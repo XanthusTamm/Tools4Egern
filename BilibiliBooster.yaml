@@ -6,7 +6,6 @@ compat_arguments:
   动态最常访问: 'auto'
   创作中心: 'false'
   过滤置顶评论广告: 'true'
-  优化评论区加载: 'bilibili.request'
   空降助手: 'bilibili.airborne'
   空降助手域名: 'bsb.prts.cc'
   空降助手策略: 'DIRECT'
@@ -33,10 +32,6 @@ compat_arguments_schema:
     options:
     - 'true'
     - 'false'
-  优化评论区加载:
-    name: 优化评论区加载
-    description: '默认开启，配置为"#"时关闭'
-    default_value: 'bilibili.request'
   空降助手:
     name: 空降助手
     description: '默认开启，配置为"#"时关闭'
@@ -57,10 +52,6 @@ compat_arguments_schema:
     name: 自定义CDN
     description: 自定义CDN
     default_value: 'upos-sz-mirrorcos.bilivideo.com'
-  屏蔽P2P:
-    name: 屏蔽P2P
-    description: "默认开启，配置为\"#\"时关闭\n\n日志等级\n- 1: DEBUG\n- 2: INFO\n- 3: WARN\n- 4: ERROR\n- 5: OFF"
-    default_value: 'DEST-PORT'
   日志等级:
     name: 日志等级
     description: 日志等级
@@ -155,16 +146,6 @@ body_rewrites:
       match: '^https:\/\/api\.bilibili\.com\/pgc\/page\/channel\?'
       filter: '.data.modules |= map(select(.type != "TIP") | if .type == "BANNER" then .module_data.items |= map(select(.url | startswith("https://www.bilibili.com/blackboard/era/") | not)) else . end)'
 scriptings:
-  - http_request:
-      name: '{{{优化评论区加载}}}'
-      match: '^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$'
-      script_url: 'https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js'
-      max_size: -1
-      timeout: 10
-      body_required: true
-      binary_body: true
-      env:
-        _compat.$argument: '{"purifyComment":{{{过滤置顶评论广告}}},"optimizeCdn":"{{{优化CDN}}}","cdnHost":"{{{自定义CDN}}}","logLevel":"{{{日志等级}}}"}'
   - http_request:
       name: '{{{空降助手}}}'
       match: '^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:community\.service\.dm\.v1\.DM\/DmSegMobile|app\.view(?:unite)?\.v1\.View\/ViewProgress)$'
