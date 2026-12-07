@@ -57,9 +57,6 @@ compat_arguments_schema:
     default_value: '4'
 rules:
   - domain:
-      match: dns.google
-      policy: REJECT
-  - domain:
       match: api.biliapi.com
       policy: REJECT
   - domain:
